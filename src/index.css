@@ -1,0 +1,264 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html, body, *, *::before, *::after,
+a, button, input, textarea, select, label,
+[role="button"], [tabindex] {
+    cursor: none !important;
+}
+.custom-cursor-image {
+    position: fixed;
+    width: 32px;
+    height: 42px;
+    pointer-events: none;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+}
+
+.cursor-glow {
+    position: absolute;
+    left: 40%;
+    top: 50%;
+    width: 42px;
+    height: 42px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,255,136,0.35) 60%, transparent 100%);
+    box-shadow: 0 0 16px 4px #00FF8890;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.cursor-img {
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 32px;
+    height: 32px;
+    pointer-events: none;
+    user-select: none;
+}
+
+.custom-cursor-hover .cursor-glow {
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, rgba(0,255,136,0.48) 75%, transparent 100%);
+    box-shadow: 0 0 36px 10px #00FF88aa;
+}
+
+.custom-cursor-click .cursor-glow {
+    width: 34px;
+    height: 34px;
+    background: radial-gradient(circle, rgba(0,255,136,0.18) 60%, transparent 100%);
+    box-shadow: 0 0 10px 3px #00FF8880;
+}
+
+
+.neon-flicker {
+    color: #00FF88;
+    text-shadow: 0 0 6px #00FF88, 0 0 10px #00FF88bb;
+    animation: flicker 2s infinite alternate;
+}
+
+@keyframes flicker {
+    0%, 100% { opacity: 1; filter: brightness(1); }
+    5% { opacity: 0.9; filter: brightness(1.05); }
+    10% { opacity: 0.6; filter: brightness(1.15); }
+    14% { opacity: 0.95; filter: brightness(1.03); }
+    20% { opacity: 0.7; filter: brightness(1.12); }
+    25% { opacity: 1; filter: brightness(1); }
+    30% { opacity: 0.8; filter: brightness(1.08); }
+    38% { opacity: 0.95; filter: brightness(1.02); }
+    45%, 55% { opacity: 1; filter: brightness(1); }
+}
+
+#tsparticles-fixed {
+    position: fixed !important;
+    top: 0; left: 0;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 0 !important;
+    pointer-events: none;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.neon-glow {
+    color: #00FF88;
+    text-shadow:
+            0 0 8px #00FF88aa,
+            0 0 16px #00FF88cc,
+            0 0 32px #00FF88aa;
+}
+
+.glow-arrow path {
+    stroke: #00FF88;
+    stroke-width: 3;
+    stroke-linecap: round;
+    animation: glowPulseArrow 2.4s ease-in-out infinite;
+}
+
+@keyframes glowPulseArrow {
+    0%, 100% {
+        filter: drop-shadow(0 0 4px #00FF8890);
+    }
+    50% {
+        filter: drop-shadow(0 0 10px #00FF88ff);
+    }
+}
+
+.glow-text {
+    text-shadow:
+            0 0 6px #00FF88,
+            0 0 12px #00FF88aa,
+            0 0 24px #00FF88cc;
+}
+
+@keyframes glow-pulse {
+    0%   { text-shadow: 0 0 6px #00FF88; }
+    50%  { text-shadow: 0 0 18px #00FF88cc; }
+    100% { text-shadow: 0 0 6px #00FF88; }
+}
+
+.glow-text {
+    animation: glow-pulse 2.2s ease-in-out infinite;
+}
+
+.glow-text {
+    text-shadow: 0 0 6px #00FF88, 0 0 12px #00FF88aa, 0 0 24px #00FF88cc;
+}
+
+
+.glass-form {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 24px rgba(0, 255, 136, 0.2);
+}
+
+.form-input,
+.form-textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(8px);
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+    color: #aaa;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+    border-color: #00FF88;
+    box-shadow: 0 0 8px #00FF88aa;
+}
+
+.glow-white {
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.2), 0 0 12px rgba(255, 255, 255, 0.15);
+}
+
+.form-input,
+.form-textarea {
+    @apply w-full px-4 py-3 rounded-lg bg-white/10 text-white placeholder-white/60 border border-white/20 outline-none focus:ring-2 focus:ring-primary transition;
+}
+
+
+.custom-cursor-negative .cursor-img {
+    /* Remove invert/brightness */
+    filter: brightness(0) saturate(100%) sepia(1) hue-rotate(75deg) brightness(0.7);
+}
+.custom-cursor-negative .cursor-glow {
+    background: green;
+    opacity: 0.2;
+    mix-blend-mode: luminosity; /* strong negative effect */
+}
+
+.glow-hover-white:hover {
+    filter: drop-shadow(0 0 16px white) drop-shadow(0 0 32px #fff8) drop-shadow(0 0 8px white);
+}
+
+* {
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    -ms-user-select: none !important;
+}
+
+* {
+    -webkit-touch-callout: none !important;   /* Disable callout, e.g., "Copy/Define" on iOS */
+    -webkit-tap-highlight-color: transparent; /* Remove highlight on tap */
+}
+
+.prose-boostonix > :last-child {
+    margin-bottom: 0 !important;
+}
+
+:root {
+    color-scheme: dark;
+}
+
+/* Hide horizontal scrollbar everywhere using the 'hide-scrollbar' class */
+.hide-scrollbar {
+    scrollbar-width: none;          /* Firefox */
+    -ms-overflow-style: none;       /* IE & Edge */
+}
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;                  /* Chrome, Safari, Opera */
+}
+
+.drop-shadow-glow { filter: drop-shadow(0 0 10px #20fc99) drop-shadow(0 0 6px #20fc99); }
+
+
+@keyframes glowPulse {
+    0%   { box-shadow: 0 0 0px #20fc99, 0 0 16px #20fc99; }
+    50%  { box-shadow: 0 0 32px #20fc99, 0 0 84px #20fc99aa; }
+    100% { box-shadow: 0 0 0px #20fc99, 0 0 16px #20fc99; }
+}
+.glow-dot {
+    animation: glowPulse 2.7s infinite ease-in-out;
+    transition: box-shadow 0.28s;
+}
+
+
+
+@keyframes svg-neon-soft {
+    0%, 100% { filter: drop-shadow(0 0 2px #20fc9990); }
+    50%      { filter: drop-shadow(0 0 6px #20fc9960); }
+}
+.svg-glow-soft {
+    animation: svg-neon-soft 2.1s infinite linear;
+}
+
+
+@keyframes neonBarPulse {
+    0%, 100% { box-shadow: 0 -4px 32px #20fc9944, 0 -1px 12px #20fc9910; }
+    40%      { box-shadow: 0 -6px 42px #20fc99bb, 0 -2px 18px #20fc9960; }
+    60%      { box-shadow: 0 -2px 16px #20fc99cc, 0 0px 10px #20fc9950; }
+}
+.neon-pulse-bar {
+    animation: neonBarPulse 2.7s infinite;
+}
+@keyframes ctaBtnPop {
+    0%, 100% { transform: scale(1);}
+    55% { transform: scale(1.06);}
+}
+.animate-button-pop {
+    animation: ctaBtnPop 2.8s infinite;
+}
+
+
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll !important;
+    }
+}
